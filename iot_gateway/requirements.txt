@@ -1,0 +1,9 @@
+# Core (needed regardless of transport/hardware)
+python-dotenv==1.0.1
+requests==2.32.3
+paho-mqtt==2.1.0
+
+# Real hardware (ADS1115 ADC + I2C). Skip these if SIMULATION_MODE=true.
+adafruit-circuitpython-ads1x15==2.4.2
+adafruit-blinka==8.50.0
+smbus2==0.5.0

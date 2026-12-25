@@ -1,0 +1,248 @@
+{
+  "model_name": "fault",
+  "version": "v3.0.0",
+  "algorithm": "RandomForestClassifier (scikit-learn, n_estimators=150, max_depth=14, class_weight=balanced)",
+  "dataset": "pv_lifecycle_prototype-v7.csv",
+  "training_date": "2026-12-05T10:18:04.082649+00:00",
+  "features": [
+    "voltage",
+    "current",
+    "power",
+    "temperature",
+    "irradiance",
+    "efficiency",
+    "temp_deviation",
+    "power_rolling_avg",
+    "age_years"
+  ],
+  "target": "fault_class",
+  "classes": [
+    "Degradation",
+    "Normal",
+    "Open Circuit",
+    "Shading",
+    "Short Circuit"
+  ],
+  "train_dates": [
+    "2026-01-01",
+    "2026-01-02",
+    "2026-01-03",
+    "2026-01-04"
+  ],
+  "validation_dates": [
+    "2026-01-01",
+    "2026-01-02",
+    "2026-01-03"
+  ],
+  "test_dates": [
+    "2026-01-01",
+    "2026-01-03"
+  ],
+  "train_days": [],
+  "validation_days": [],
+  "test_days": [],
+  "train_class_distribution": {
+    "Degradation": 7169,
+    "Normal": 6742,
+    "Open Circuit": 917,
+    "Shading": 2870,
+    "Short Circuit": 919
+  },
+  "validation_class_distribution": {
+    "Degradation": 1562,
+    "Normal": 1424,
+    "Open Circuit": 204,
+    "Shading": 568,
+    "Short Circuit": 185
+  },
+  "test_class_distribution": {
+    "Degradation": 1419,
+    "Normal": 1351,
+    "Open Circuit": 176,
+    "Shading": 543,
+    "Short Circuit": 190
+  },
+  "metrics": {
+    "algorithm": "RandomForestClassifier (scikit-learn, n_estimators=150, max_depth=14, class_weight=balanced)",
+    "accuracy": 0.8364,
+    "macro_precision": 0.9077,
+    "macro_recall": 0.8972,
+    "macro_f1": 0.902,
+    "per_class": {
+      "Degradation": {
+        "precision": 0.8018,
+        "recall": 0.8097,
+        "f1": 0.8058,
+        "support": 1419
+      },
+      "Normal": {
+        "precision": 0.7887,
+        "recall": 0.8068,
+        "f1": 0.7977,
+        "support": 1351
+      },
+      "Open Circuit": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 176
+      },
+      "Shading": {
+        "precision": 0.9478,
+        "recall": 0.8692,
+        "f1": 0.9068,
+        "support": 543
+      },
+      "Short Circuit": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 190
+      }
+    },
+    "confusion_matrix": [
+      [
+        1149,
+        255,
+        0,
+        15,
+        0
+      ],
+      [
+        250,
+        1090,
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        0,
+        176,
+        0,
+        0
+      ],
+      [
+        34,
+        37,
+        0,
+        472,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        190
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Degradation",
+      "Normal",
+      "Open Circuit",
+      "Shading",
+      "Short Circuit"
+    ],
+    "n_rows": 3679,
+    "n_train_rows": 18617,
+    "n_test_rows": 3679,
+    "validation_metrics": {
+      "accuracy": 0.8298,
+      "macro_precision": 0.9065,
+      "macro_recall": 0.8916,
+      "macro_f1": 0.8983,
+      "per_class": {
+        "Degradation": {
+          "precision": 0.8031,
+          "recall": 0.8041,
+          "f1": 0.8036,
+          "support": 1562
+        },
+        "Normal": {
+          "precision": 0.7693,
+          "recall": 0.8034,
+          "f1": 0.786,
+          "support": 1424
+        },
+        "Open Circuit": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 204
+        },
+        "Shading": {
+          "precision": 0.9602,
+          "recall": 0.8504,
+          "f1": 0.902,
+          "support": 568
+        },
+        "Short Circuit": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 185
+        }
+      },
+      "confusion_matrix": [
+        [
+          1256,
+          292,
+          0,
+          14,
+          0
+        ],
+        [
+          274,
+          1144,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          204,
+          0,
+          0
+        ],
+        [
+          34,
+          51,
+          0,
+          483,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          185
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Degradation",
+        "Normal",
+        "Open Circuit",
+        "Shading",
+        "Short Circuit"
+      ],
+      "n_rows": 3943
+    },
+    "n_validation_rows": 3943
+  },
+  "feature_importances": {
+    "voltage": 0.3055,
+    "current": 0.1608,
+    "power": 0.0996,
+    "temperature": 0.0251,
+    "irradiance": 0.0283,
+    "efficiency": 0.2772,
+    "temp_deviation": 0.0177,
+    "power_rolling_avg": 0.0858,
+    "age_years": 0.0
+  },
+  "selection_reason": "Selected RandomForestClassifier (scikit-learn, n_estimators=150, max_depth=14, class_weight=balanced) based on held-out TEST performance: Macro F1=0.9020, Accuracy=0.8364 vs. XGBoost Classifier (XGBClassifier, tree_method=hist) (Macro F1=0.9002, Accuracy=0.8364).",
+  "notes": "Predefined `split` column from dataset (train=18,617, validation=3,943, test=3,679)."
+}

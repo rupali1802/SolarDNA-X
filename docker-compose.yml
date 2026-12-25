@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: solardna_x
+      MYSQL_USER: solardna
+      MYSQL_PASSWORD: solardna
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      DATABASE_URL: mysql+pymysql://solardna:solardna@mysql:3306/solardna_x
+      JWT_SECRET: change-me-to-a-long-random-string
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000,http://localhost:80
+      MQTT_ENABLED: "true"
+      MQTT_BROKER: mosquitto
+      MQTT_PORT: "1883"
+      ML_MODELS_DIR: ../ml_models
+    volumes:
+      - ./ml_models:/ml_models
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python scripts/seed_db.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  mysql_data:
+  mosquitto_data:

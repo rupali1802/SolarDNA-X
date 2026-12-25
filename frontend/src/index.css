@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; min-width: 0; }
+body { @apply bg-slate-50 text-ink-900 antialiased; }
+main { min-width: 0; overflow-wrap: anywhere; }
+
+@keyframes flash-update {
+  0% { background-color: rgba(47, 130, 245, 0.14); }
+  100% { background-color: transparent; }
+}
+.flash-update { animation: flash-update 1.2s ease-out; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD3DE; border-radius: 999px; }
